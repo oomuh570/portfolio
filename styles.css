@@ -615,10 +615,13 @@ section:target h2 {
   margin: 0;
 }
 
-.more-card .year {
+.more-card .year,
+.year {
   font-family: var(--sans);
   font-size: 0.8rem;
   color: var(--muted);
+  white-space: nowrap;
+  flex: none;
 }
 
 .more-card .tags {
@@ -786,26 +789,6 @@ footer .wrap {
 
   .sub-heading {
     margin-top: 40px;
-  }
-}
-
-/* Touch screens: no hover state, so a tapped card or chip does not stay in its hover look */
-@media (hover: none) {
-  .project:hover {
-    transform: none;
-    box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.22);
-  }
-
-  .project:hover .shot {
-    filter: none;
-  }
-
-  .chips li:hover,
-  .chips li:focus-visible {
-    transform: none;
-    border-color: var(--ink);
-    color: var(--ink);
-    box-shadow: none;
   }
 }
 
