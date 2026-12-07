@@ -67,7 +67,7 @@ h1, h2, h3 {
 
 /* Sections */
 section {
-  padding: 100px 0;
+  padding: clamp(64px, 10vw, 100px) 0;
   border-top: 2px solid var(--ink);
 }
 
@@ -120,7 +120,7 @@ header {
   font-size: 0.8rem;
   color: var(--muted);
   padding-bottom: 10px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--ink);
 }
 
 .status-bar .sb-user {
@@ -709,12 +709,12 @@ footer .wrap {
 
 @media (max-width: 560px) {
   header {
-    padding: 48px 0 32px;
+    padding: 60px 0 28px;
   }
 
   .stamp-row {
     left: 24px;
-    top: 20px;
+    top: 16px;
   }
 
   .bio {
@@ -733,6 +733,79 @@ footer .wrap {
 
   .job time {
     padding-top: 0;
+  }
+}
+
+/* Responsive refinements */
+
+/* Grid and flex children may shrink below their content width, and long words wrap instead of overflowing */
+.featured > *,
+.more-grid > *,
+.bio > *,
+.job > *,
+.skill-groups > * {
+  min-width: 0;
+}
+
+.project,
+.more-card,
+.intro,
+.job {
+  overflow-wrap: anywhere;
+}
+
+/* Tablets and phones: stack the intro and photo, and let the status bar wrap */
+@media (max-width: 719px) {
+  .bio {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .photo {
+    width: 240px;
+    margin-top: 0;
+  }
+
+  .status-bar {
+    flex-wrap: wrap;
+    font-size: 0.72rem;
+    gap: 6px 12px;
+  }
+
+  .section-nav {
+    gap: 10px 18px;
+  }
+}
+
+/* Phones: tighter card padding */
+@media (max-width: 480px) {
+  .featured .project,
+  .more-card {
+    padding: 16px;
+  }
+
+  .sub-heading {
+    margin-top: 40px;
+  }
+}
+
+/* Touch screens: no hover state, so a tapped card or chip does not stay in its hover look */
+@media (hover: none) {
+  .project:hover {
+    transform: none;
+    box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.22);
+  }
+
+  .project:hover .shot {
+    filter: none;
+  }
+
+  .chips li:hover,
+  .chips li:focus-visible {
+    transform: none;
+    border-color: var(--ink);
+    color: var(--ink);
+    box-shadow: none;
   }
 }
 
