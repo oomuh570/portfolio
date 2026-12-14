@@ -14,15 +14,19 @@
 <body>
 
   <nav class="section-nav" aria-label="Sections">
-    <a href="#projects">Projects</a>
-    <a href="#experience">Experience</a>
-    <a href="#skills">Skills</a>
-    <a href="#contact">Contact</a>
-    <a href="#play">Play</a>
+    <a class="nav-brand" href="#top" aria-label="Home"><img src="favicon.svg" alt="" width="28" height="28"></a>
+    <div class="nav-links">
+      <a href="#top">Home</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+      <a href="#play">Play</a>
+    </div>
     <button type="button" class="theme-toggle" id="theme-toggle">Dark mode</button>
   </nav>
 
-  <header>
+  <header id="top">
     <div class="stamp-row">
       <p class="case-label">Case file No. 007 · Confidential</p>
     </div>
@@ -53,6 +57,13 @@
     <div class="wrap">
       <h2>Projects</h2>
 
+      <div class="cabinet">
+      <details class="drawer" open>
+        <summary class="drawer-front">
+          <span class="handle" aria-hidden="true"></span>
+          <span class="label"><span class="label-title">Featured</span><span class="label-count">4 files</span></span>
+        </summary>
+        <div class="drawer-body">
       <div class="featured">
         <div class="project">
           <img class="shot" src="screenshots/rootine.png" alt="Rootine logo">
@@ -89,8 +100,15 @@
           <a class="repo-link" href="https://github.com/oomuh570/insurance-premium-optimizer" target="_blank" rel="noopener">View on GitHub →</a>
         </div>
       </div>
+        </div>
+      </details>
 
-      <h3 class="sub-heading">More Projects</h3>
+      <details class="drawer">
+        <summary class="drawer-front">
+          <span class="handle" aria-hidden="true"></span>
+          <span class="label"><span class="label-title">More Projects</span><span class="label-count">4 files</span></span>
+        </summary>
+        <div class="drawer-body">
       <div class="more-grid">
         <article class="project more-card">
           <img class="shot" src="screenshots/privacy-in-play.png" alt="Privacy Lost poster">
@@ -130,6 +148,9 @@
           <p class="tags">Godot · Game Development</p>
           <p>A 2D roguelike platformer built in Godot with a small team. Players fight through enemies, unlock abilities, and upgrade their way through each run.</p>
         </article>
+      </div>
+        </div>
+      </details>
       </div>
     </div>
   </section>
@@ -246,7 +267,11 @@
       <h2>Contact</h2>
       <p>Open to ideas, projects, and opportunities.</p>
       <ul class="links">
-        <li><a href="mailto:oomuh570@mtroyal.ca">oomuh570@mtroyal.ca</a></li>
+        <li class="email-item">
+          <a href="mailto:oomuh570@mtroyal.ca">oomuh570@mtroyal.ca</a>
+          <button type="button" class="copy-email" id="copy-email" data-email="oomuh570@mtroyal.ca">Copy</button>
+          <span class="copy-status" role="status" aria-live="polite"></span>
+        </li>
         <li><a href="https://github.com/oomuh570" target="_blank" rel="noopener">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/ochi-omuha/" target="_blank" rel="noopener">LinkedIn</a></li>
         <li><a href="Omuha_Ochihai_2026_CompSci_Resume.pdf">Resume</a></li>
@@ -390,5 +415,47 @@
     })();
   </script>
 
+  <script>
+    // Copy the contact email. The copy runs inside the click itself, which phones require,
+    // and falls back to the async Clipboard API if that fails.
+    (() => {
+      const btn = document.getElementById('copy-email');
+      if (!btn) return;
+      const status = btn.nextElementSibling;
+      const email = btn.dataset.email;
+      const say = (msg) => {
+        status.textContent = msg;
+        clearTimeout(say.timer);
+        say.timer = setTimeout(() => { status.textContent = ''; }, 2000);
+      };
+      const copyWithTextarea = () => {
+        const ta = document.createElement('textarea');
+        ta.value = email;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '0';
+        ta.style.left = '0';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.setSelectionRange(0, email.length);
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        ta.remove();
+        return ok;
+      };
+      const failed = 'Could not copy. Select the email instead.';
+      btn.addEventListener('click', () => {
+        if (copyWithTextarea()) { say('Copied!'); return; }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email)
+            .then(() => say('Copied!'))
+            .catch(() => say(failed));
+        } else {
+          say(failed);
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
