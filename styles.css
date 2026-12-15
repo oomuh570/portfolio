@@ -175,6 +175,36 @@ h1.neon em {
   margin: 0 0 26px;
 }
 
+/* Resume button: a stamped button under the hero focus line */
+.resume-btn {
+  display: inline-block;
+  margin: 18px 0 30px;
+  padding: 10px 18px;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--surface);
+  background: var(--accent);
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  text-decoration: none;
+  rotate: -1deg;
+  transition: translate 0.2s ease, box-shadow 0.2s ease;
+}
+
+.resume-btn:hover,
+.resume-btn:focus-visible {
+  translate: -2px -2px;
+  box-shadow: 6px 6px 0 var(--ink);
+  outline: none;
+}
+
+.resume-btn:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
 /* Intro: boxed note */
 .intro {
   max-width: 30em;
@@ -511,6 +541,36 @@ img.shot {
   height: 14px;
   fill: currentColor;
   flex: none;
+}
+
+/* Evidence tags: each skill is a paper tag with a case number */
+.skill-groups {
+  counter-reset: evidence;
+}
+
+.chips li {
+  counter-increment: evidence;
+  background: var(--surface);
+  border: 1px solid var(--ink);
+  padding: 0 10px 0 0;
+  gap: 8px;
+  rotate: -0.8deg;
+}
+
+.chips li:nth-child(even) {
+  rotate: 0.6deg;
+}
+
+.chips li::before {
+  content: "EV-" counter(evidence, decimal-leading-zero);
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  padding: 4px 8px;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  border-right: 1px dashed var(--muted);
 }
 
 /* Contact */
