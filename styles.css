@@ -860,6 +860,48 @@ footer .wrap {
   gap: 12px;
 }
 
+/* Project filter buttons, styled like the stamps */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 24px;
+}
+
+.filter-btn {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--ink);
+  padding: 6px 12px;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: translate 0.15s ease, box-shadow 0.15s ease;
+}
+
+.filter-btn:hover {
+  translate: -1px -1px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.filter-btn.is-active {
+  background: var(--accent);
+  color: var(--surface);
+}
+
+.filter-btn:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.project[hidden],
+.drawer[hidden] {
+  display: none;
+}
+
 /* Filing cabinet: each project group is a drawer that opens and closes */
 .cabinet {
   display: grid;
