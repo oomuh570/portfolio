@@ -223,7 +223,7 @@ h1.neon em {
 /* Intro text on the left, photo placeholder on the right */
 .bio {
   display: grid;
-  grid-template-columns: 1fr 280px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 280px);
   gap: 28px;
   align-items: start;
   margin: 34px 0 28px;
@@ -234,6 +234,7 @@ h1.neon em {
   display: block;
   aspect-ratio: 3 / 4;
   width: 100%;
+  max-width: 100%;
   object-fit: cover;
   border: 1px solid var(--ink);
   box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.2);
@@ -1052,7 +1053,7 @@ footer .wrap {
   display: none;
 }
 
-/* Contact card: a La Noire style case file. Colours follow the theme: cream paper in light mode, slate paper in dark mode. */
+/* Contact card: a typewritten memo on cream paper, with typed fields */
 .biz-card {
   --paper: var(--surface);
   --file-ink: var(--ink);
@@ -1060,8 +1061,9 @@ footer .wrap {
   position: relative;
   display: flex;
   flex-direction: column;
-  max-width: 540px;
+  max-width: 600px;
   overflow: hidden;
+  padding: 26px 30px 26px;
   background-color: var(--paper);
   background-image: radial-gradient(color-mix(in srgb, var(--file-ink) 7%, transparent) 1px, transparent 1px);
   background-size: 6px 6px;
@@ -1071,15 +1073,24 @@ footer .wrap {
   rotate: -1deg;
 }
 
-/* Typed header band, like the top of a police file */
-.biz-top {
+.memo-head {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 22px;
-  background: var(--file-ink);
-  color: var(--paper);
+  align-items: flex-end;
+  gap: 16px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 4px double var(--file-ink);
+}
+
+.memo-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: 2.1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
 }
 
 .biz-mark {
@@ -1107,38 +1118,52 @@ footer .wrap {
   font-size: 26px;
 }
 
-.biz-label {
+.memo-fields {
   margin: 0;
-  white-space: nowrap;
-  font-family: var(--sans);
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--paper);
-}
-
-.biz-body {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  padding: 26px 26px 22px;
 }
 
-.biz-note {
+.memo-fields > div {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+  padding: 9px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--file-ink) 25%, transparent);
+}
+
+.memo-fields dt {
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--file-rust);
+}
+
+.memo-fields dd {
   margin: 0;
-  font-family: var(--serif);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  min-width: 0;
+  font-family: var(--sans);
+  font-size: 0.98rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.memo-subject {
+  font-family: var(--serif) !important;
   font-style: italic;
-  font-weight: 400;
-  font-size: 1.85rem;
-  line-height: 1.2;
-  letter-spacing: 0.01em;
-  color: var(--file-ink);
+  font-size: 1.2rem !important;
+  line-height: 1.25 !important;
 }
 
-/* Rubber stamp, rotated and boxed like a filed document */
 .biz-stamp {
-  align-self: flex-start;
-  margin: 0;
+  align-self: flex-end;
+  margin: 18px 0 0;
   padding: 5px 12px;
   border: 3px double var(--file-rust);
   color: var(--file-rust);
@@ -1147,24 +1172,6 @@ footer .wrap {
   letter-spacing: 0.18em;
   text-transform: uppercase;
   rotate: -9deg;
-}
-
-.biz-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 12px 22px;
-  margin-top: 4px;
-}
-
-.biz-links .email-item {
-  flex-basis: 100%;
-}
-
-.biz-card .email-item a {
-  font-family: var(--body);
-  font-size: 1.05rem;
-  letter-spacing: 0.02em;
 }
 
 /* Links: a rust underline draws in on hover */
@@ -1176,12 +1183,6 @@ footer .wrap {
   transition: background-size 0.3s ease, color 0.3s ease;
 }
 
-.biz-links a:not(.copy-email) {
-  font-family: var(--body);
-  font-size: 1rem;
-  letter-spacing: 0.02em;
-}
-
 .biz-card a:hover,
 .biz-card a:focus-visible {
   color: var(--file-rust);
@@ -1190,13 +1191,13 @@ footer .wrap {
 
 .biz-card .copy-email {
   font-family: var(--sans);
-  font-size: 0.78rem;
+  font-size: 0.7rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--file-ink);
   background: transparent;
   border: 1px solid var(--file-ink);
-  padding: 4px 10px;
+  padding: 3px 8px;
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
@@ -1208,12 +1209,13 @@ footer .wrap {
 }
 
 .biz-card .copy-status {
+  font-family: var(--sans);
+  font-size: 0.7rem;
   color: var(--file-rust);
 }
 
 /* Motion: only when the visitor has not asked for reduced motion */
 @media (prefers-reduced-motion: no-preference) {
-  /* The card slides in and settles from a steeper tilt */
   .js .biz-card.reveal {
     rotate: -4deg;
     transition: opacity 0.7s ease, translate 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), rotate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), scale 0.3s ease, box-shadow 0.3s ease;
@@ -1223,12 +1225,10 @@ footer .wrap {
     rotate: -1deg;
   }
 
-  /* The note is typed out as a wipe */
-  .biz-card.is-visible .biz-note {
+  .biz-card.is-visible .memo-subject {
     animation: ink-wipe 1.2s steps(30, end) 0.6s both;
   }
 
-  /* The stamp slams down after the note */
   .biz-card.is-visible .biz-stamp {
     animation: stamp-in 0.5s cubic-bezier(0.2, 0.8, 0.3, 1.2) 1.6s both;
   }
@@ -1251,168 +1251,56 @@ footer .wrap {
 }
 
 @media (max-width: 560px) {
-  .biz-top {
-    padding: 12px 16px;
+  .biz-card {
+    padding: 20px 18px 20px;
   }
 
-  .biz-body {
-    padding: 20px 20px 18px;
+  .memo-title {
+    font-size: 1.45rem;
+    letter-spacing: 0.03em;
   }
 
-  .biz-note {
-    font-size: 1.5rem;
+  .memo-head .biz-mark {
+    width: 36px;
+    height: 36px;
+  }
+
+  .memo-fields > div {
+    grid-template-columns: 62px minmax(0, 1fr);
+  }
+
+  .memo-fields dd {
+    font-size: 0.9rem;
   }
 }
 
-/* Scroll reveal: only hides content when JavaScript is running */
-.js .reveal {
-  opacity: 0;
-  translate: 0 18px;
-  transition: opacity 0.6s ease, translate 0.6s ease;
+/* Cork board behind the contact card, with a rust pin */
+.cork {
+  position: relative;
+  max-width: 600px;
+  padding: 36px 28px 28px;
+  background-color: #b08a5e;
+  background-image: radial-gradient(rgba(60, 40, 20, 0.18) 1px, transparent 1.5px);
+  background-size: 7px 7px;
+  border: 2px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--accent);
 }
 
-.js .reveal.is-visible {
-  opacity: 1;
-  translate: 0 0;
-}
-
-/* Phones */
-@media (max-width: 719px) {
-  .featured {
-    grid-template-columns: 1fr;
-  }
-
-  .featured .project:nth-child(3) {
-    margin-top: 0;
-  }
+.cork .pin {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 1;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #e8a09a, #8a3b2e 60%);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.4);
 }
 
 @media (max-width: 560px) {
-  header {
-    padding: 60px 0 28px;
-  }
-
-  .stamp-row {
-    left: 24px;
-    top: 16px;
-  }
-
-  .bio {
-    grid-template-columns: 1fr;
-  }
-
-  .photo {
-    width: 240px;
-    margin-top: 0;
-  }
-
-  .job {
-    grid-template-columns: 1fr;
-    gap: 2px;
-  }
-
-  .job time {
-    margin-bottom: 4px;
-  }
-}
-
-/* Responsive refinements */
-
-/* Grid and flex children may shrink below their content width, and long words wrap instead of overflowing */
-.featured > *,
-.more-grid > *,
-.bio > *,
-.job > *,
-.skill-groups > * {
-  min-width: 0;
-}
-
-.project,
-.more-card,
-.intro,
-.job {
-  overflow-wrap: anywhere;
-}
-
-/* Tablets and phones: stack the intro and photo, and let the status bar wrap */
-@media (max-width: 719px) {
-  .bio {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
-  .photo {
-    width: 240px;
-    margin-top: 0;
-  }
-
-  .status-bar {
-    flex-wrap: wrap;
-    font-size: 0.72rem;
-    gap: 6px 12px;
-  }
-
-  .section-nav {
-    grid-template-columns: 1fr auto;
-    padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 10px;
-  }
-
-  .nav-brand {
-    grid-row: 1;
-    grid-column: 1;
-  }
-
-  .section-nav .theme-toggle {
-    grid-row: 1;
-    grid-column: 2;
-  }
-
-  .nav-links {
-    grid-row: 2;
-    grid-column: 1 / -1;
-    gap: 6px 10px;
-  }
-
-  .section-nav a {
-    font-size: 0.75rem;
-  }
-}
-
-/* Phones: tighter card padding */
-@media (max-width: 480px) {
-  .featured .project,
-  .more-card {
-    padding: 16px;
-  }
-
-  .sub-heading {
-    margin-top: 40px;
-  }
-}
-
-/* Typewriter caret, shown only while the name is typing */
-.caret {
-  display: inline-block;
-  width: 3px;
-  height: 0.85em;
-  margin-left: 3px;
-  vertical-align: -0.05em;
-  background: var(--accent);
-  animation: caret-blink 0.8s steps(1) infinite;
-}
-
-@keyframes caret-blink {
-  50% { opacity: 0; }
-}
-
-/* Reduced motion: no animation or transitions */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *, *::before, *::after {
-    animation: none !important;
-    transition: none !important;
+  .cork {
+    padding: 30px 16px 18px;
   }
 }
