@@ -346,16 +346,12 @@
     <div class="wrap">
       <h2>Play</h2>
       <p class="play-row">
-        <span>Repeat the pattern. Press start to begin.</span>
+        <span>Slide the tiles into order, 1 to 8. The empty space is the gap.</span>
       </p>
-      <div class="pad" role="group" aria-label="Pattern pads">
-        <button type="button" aria-label="Brick pad"></button>
-        <button type="button" aria-label="Gold pad"></button>
-        <button type="button" aria-label="Ink pad"></button>
-        <button type="button" aria-label="Paper pad"></button>
-      </div>
+      <div class="puzzle" id="puzzle" aria-label="Sliding tile puzzle"></div>
       <div class="play-row">
-        <button type="button" id="start">Start</button>
+        <button type="button" id="shuffle">Shuffle</button>
+        <span id="moves" aria-live="polite">Moves: 0</span>
         <span id="msg" aria-live="polite"></span>
       </div>
     </div>
@@ -383,66 +379,81 @@
   </script>
 
   <script>
-    /* Pattern game */
+    /* Sliding tile puzzle: 1-8 with one gap. Shuffles are made of legal moves, so every board can be solved. */
     (function () {
-      var tiles = [].slice.call(document.querySelectorAll(".pad button"));
-      var startBtn = document.getElementById("start");
+      var board = document.getElementById("puzzle");
+      var shuffleBtn = document.getElementById("shuffle");
+      var movesEl = document.getElementById("moves");
       var msg = document.getElementById("msg");
-      var seq = [], pos = 0, busy = true, timers = [];
+      var state = [], moves = 0, solved = false;
 
-      function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+      function blank() { return state.indexOf(0); }
 
-      function flash(i) {
-        var t = tiles[i];
-        t.classList.add("lit");
-        later(function () { t.classList.remove("lit"); }, 350);
+      function adjacent(i, j) {
+        var r1 = Math.floor(i / 3), c1 = i % 3, r2 = Math.floor(j / 3), c2 = j % 3;
+        return Math.abs(r1 - r2) + Math.abs(c1 - c2) === 1;
       }
 
-      function playSeq() {
-        busy = true;
-        msg.textContent = "Watch...";
-        seq.forEach(function (v, k) {
-          later(function () { flash(v); }, 600 * (k + 1));
-        });
-        later(function () {
-          busy = false;
-          pos = 0;
-          msg.textContent = "Your turn";
-        }, 600 * (seq.length + 1));
+      function isSolved() {
+        return state.every(function (v, k) { return v === (k + 1) % 9; });
       }
 
-      function next() {
-        seq.push(Math.floor(Math.random() * 4));
-        playSeq();
-      }
-
-      function start() {
-        timers.forEach(clearTimeout);
-        timers = [];
-        seq = [];
-        startBtn.textContent = "Restart";
-        next();
-      }
-
-      tiles.forEach(function (t, i) {
-        t.addEventListener("click", function () {
-          if (busy || !seq.length) return;
-          flash(i);
-          if (seq[pos] !== i) {
-            busy = true;
-            msg.textContent = "Got " + (seq.length - 1) + " in a row. Restart to try again.";
-            return;
+      function render() {
+        board.innerHTML = "";
+        board.classList.toggle("solved", solved);
+        var b = blank();
+        state.forEach(function (v, i) {
+          var t = document.createElement("button");
+          t.type = "button";
+          if (v === 0) {
+            t.className = "tile gap";
+            t.setAttribute("aria-hidden", "true");
+            t.tabIndex = -1;
+          } else {
+            t.className = "tile";
+            t.textContent = v;
+            t.setAttribute("aria-label", "Tile " + v + (adjacent(i, b) ? ", can move" : ""));
+            t.addEventListener("click", function () { move(i); });
           }
-          pos++;
-          if (pos === seq.length) {
-            busy = true;
-            msg.textContent = "Nice. Next round.";
-            later(next, 800);
-          }
+          board.appendChild(t);
         });
-      });
+        movesEl.textContent = "Moves: " + moves;
+      }
 
-      startBtn.addEventListener("click", start);
+      function move(i) {
+        if (solved || !adjacent(i, blank())) return;
+        var b = blank();
+        state[b] = state[i];
+        state[i] = 0;
+        moves++;
+        solved = isSolved();
+        msg.textContent = solved ? "Case solved in " + moves + " moves." : "";
+        render();
+      }
+
+      function shuffle() {
+        do {
+          state = [1, 2, 3, 4, 5, 6, 7, 8, 0];
+          var last = -1;
+          for (var n = 0; n < 200; n++) {
+            var b = blank();
+            var opts = [b - 3, b + 3, b - 1, b + 1].filter(function (j) {
+              return j >= 0 && j < 9 && adjacent(j, b) && j !== last;
+            });
+            var pick = opts[Math.floor(Math.random() * opts.length)];
+            state[b] = state[pick];
+            state[pick] = 0;
+            last = b;
+          }
+          solved = isSolved();
+        } while (solved);
+        moves = 0;
+        msg.textContent = "";
+        render();
+      }
+
+      shuffleBtn.addEventListener("click", shuffle);
+      shuffle();
     })();
   </script>
 
