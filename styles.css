@@ -1380,7 +1380,7 @@ footer .wrap {
 
   .stamp-row {
     position: static;
-    margin-bottom: 16px;
+    margin: 0 18px 16px;
   }
 
   .case-label {
