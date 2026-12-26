@@ -1661,3 +1661,50 @@ section + section::after {
 .memo-foot .biz-stamp {
   margin: 0;
 }
+
+/* Footer lockup: a padlock that shuts when you reach the bottom of the file */
+.lockup-wrap {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  color: var(--ink);
+}
+
+.lockup {
+  width: 26px;
+  height: 26px;
+  flex: none;
+}
+
+.lockup .shackle {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  transform: translateY(-5px);
+}
+
+.lockup .body {
+  fill: var(--accent);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.lockup .keyhole {
+  fill: var(--surface);
+}
+
+.lockup.is-locked .shackle {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lockup .shackle {
+    transition: transform 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) 0.15s;
+  }
+}
