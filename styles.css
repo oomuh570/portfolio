@@ -1580,9 +1580,9 @@ section + section::after {
     left: 50%;
     width: 80%;
     padding: 14px 12px;
-    background: #f6efd9;
-    border: 3px double #8a3b2e;
-    color: #1d2326;
+    background: var(--surface);
+    border: 3px double var(--accent);
+    color: var(--ink);
     text-align: center;
     rotate: -8deg;
     translate: -50% -50%;
@@ -1597,7 +1597,7 @@ section + section::after {
     font-size: 2rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #8a3b2e;
+    color: var(--accent);
   }
 
   .wanted-tag small {
