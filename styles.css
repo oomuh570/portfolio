@@ -1356,3 +1356,51 @@ footer .wrap {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Phones: stack each job's date above its text so narrow screens don't overflow */
+@media (max-width: 480px) {
+  .job {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .job h3,
+  .company,
+  .job ul {
+    min-width: 0;
+  }
+}
+
+/* Phones: a clean hero. The case stamp sits in the flow, the intro and photo stack, and the header is shorter. */
+@media (max-width: 719px) {
+  header#top {
+    padding-top: 22px;
+  }
+
+  .stamp-row {
+    position: static;
+    margin-bottom: 16px;
+  }
+
+  .case-label {
+    font-size: 0.68rem;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .status-bar {
+    font-size: 0.72rem;
+  }
+
+  .bio {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .photo {
+    width: min(260px, 78%);
+    margin: 0 auto;
+    transform: rotate(2deg);
+  }
+}
