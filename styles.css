@@ -1404,3 +1404,217 @@ footer .wrap {
     transform: rotate(2deg);
   }
 }
+
+/* Phones: menu as a bar with the logo and Dark mode on top, and the six links as large tap buttons in a 3-column grid */
+@media (max-width: 719px) {
+  .section-nav {
+    grid-template-columns: auto 1fr auto;
+    gap: 12px 14px;
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 12px;
+  }
+
+  .nav-brand {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .nav-brand img {
+    width: 32px;
+    height: 32px;
+  }
+
+  .section-nav .theme-toggle {
+    grid-column: 3;
+    grid-row: 1;
+    min-height: 44px;
+    padding: 8px 14px;
+    justify-self: end;
+  }
+
+  .nav-links {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .section-nav a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 4px;
+    font-size: 0.85rem;
+    text-align: center;
+    border: 1px solid var(--line);
+  }
+
+  .section-nav a:hover,
+  .section-nav a:focus-visible {
+    border-color: var(--accent);
+  }
+}
+
+/* Phone menu, case-file style: filed-tag buttons with ink borders and a rust shadow */
+@media (max-width: 719px) {
+  .section-nav {
+    border-bottom: 4px double var(--ink);
+  }
+
+  .section-nav a {
+    background: var(--surface);
+    border: 2px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--accent);
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .section-nav .nav-links a:nth-child(odd) {
+    rotate: -0.6deg;
+  }
+
+  .section-nav .nav-links a:nth-child(even) {
+    rotate: 0.6deg;
+  }
+
+  .section-nav a:hover,
+  .section-nav a:focus-visible {
+    background: var(--ink);
+    color: var(--surface);
+    border-color: var(--ink);
+    box-shadow: 5px 5px 0 var(--accent);
+    translate: -2px -2px;
+  }
+
+  .section-nav .theme-toggle {
+    background: var(--surface);
+    border: 2px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--accent);
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+    border-radius: 0;
+  }
+
+  .nav-brand img {
+    border: 2px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--accent);
+    background: var(--surface);
+    padding: 2px;
+  }
+}
+
+/* Crime-scene tape between sections */
+section + section {
+  position: relative;
+}
+
+section + section::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 0;
+  right: 0;
+  height: 28px;
+  z-index: 2;
+  background: repeating-linear-gradient(-45deg, #f2c200 0 18px, #1d2326 18px 36px);
+  rotate: -0.6deg;
+  pointer-events: none;
+}
+
+section + section::after {
+  content: "Crime scene · Do not cross";
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 3;
+  padding: 0 12px;
+  height: 16px;
+  line-height: 16px;
+  background: #f2c200;
+  color: #1d2326;
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Wanted poster on the photo (mouse devices only) */
+.photo-wrap {
+  position: relative;
+  justify-self: center;
+  width: 100%;
+}
+
+.wanted-tag {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .photo {
+    transition: filter 0.3s ease;
+  }
+
+  .photo-wrap:hover .photo {
+    filter: grayscale(1) contrast(1.1);
+  }
+
+  .wanted-tag {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 80%;
+    padding: 14px 12px;
+    background: #f6efd9;
+    border: 3px double #8a3b2e;
+    color: #1d2326;
+    text-align: center;
+    rotate: -8deg;
+    translate: -50% -50%;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .wanted-tag span {
+    font-family: var(--serif);
+    font-weight: 900;
+    font-size: 2rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #8a3b2e;
+  }
+
+  .wanted-tag small {
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .photo-wrap:hover .wanted-tag {
+    opacity: 1;
+  }
+}
+
+/* Magnifying-glass cursor over project screenshots (mouse devices only) */
+@media (hover: hover) and (pointer: fine) {
+  .shot {
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'><circle cx='12' cy='12' r='9' fill='%23f6efd9' fill-opacity='.55' stroke='%231d2326' stroke-width='3'/><line x1='19' y1='19' x2='28' y2='28' stroke='%231d2326' stroke-width='4' stroke-linecap='round'/></svg>") 12 12, zoom-in;
+  }
+}
